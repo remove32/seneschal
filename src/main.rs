@@ -8,7 +8,7 @@ use ::serenity::model::id::GuildId;
 
 #[tokio::main]
 async fn main() {
-    let token = std::env::var("DISCORD_TOKEN").expect("missing DISCORD_TOKEN");
+    let token = env::var("DISCORD_TOKEN").expect("missing DISCORD_TOKEN");
     let intents = serenity::GatewayIntents::non_privileged();
     let connection_string = env::var("DATABASE_URL").expect("missing DATABASE_URL");
   
