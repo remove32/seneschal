@@ -1,0 +1,10 @@
+[package]
+name = "seneschal"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+poise = "0.7.1"
+serenity = "0.12"
+sqlx = { version = "0.9.1", features = ["runtime-tokio","mysql","time"] }
+tokio = { version = "1.21.2", features = ["macros", "rt-multi-thread"] }
