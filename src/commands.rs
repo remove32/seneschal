@@ -4,6 +4,14 @@ use crate::db::{Data, get_link_by_ckey, get_link_by_discord_id, get_link_by_toke
 type Error = Box<dyn std::error::Error + Send + Sync>;
 type Context<'a> = poise::Context<'a, Data, Error>;
 
+async fn reply_ephemeral(ctx: Context<'_>, message: String){
+    let reply = {poise::CreateReply::default()
+        .content(message).ephemeral(true)};
+    let _ = ctx.send(reply).await;
+}
+
+
+
 /// Displays your or another user's account creation date
 #[poise::command(slash_command, prefix_command)]
 pub(crate) async fn age(
@@ -12,7 +20,7 @@ pub(crate) async fn age(
 ) -> Result<(), Error> {
     let u = user.as_ref().unwrap_or_else(|| ctx.author());
     let response = format!("{}'s account was created at {}", u.name, u.created_at());
-    ctx.say(response).await?;
+    reply_ephemeral(ctx,response).await;
     Ok(())
 }
 
@@ -34,7 +42,7 @@ pub(crate) async fn get_user_by_ckey(
         None => format!("no matching user")
     };
 
-    ctx.reply(response).await?;
+    reply_ephemeral(ctx,response).await;
     Ok(())
 }
 
@@ -52,7 +60,7 @@ pub(crate) async fn get_ckey_by_username(
         response = format!("found user {id}");
     }
 
-    ctx.reply(response).await?;
+    reply_ephemeral(ctx,response).await;
     Ok(())
 }
 
@@ -64,7 +72,7 @@ pub(crate) async fn get_ckey_by_token(
 ) -> Result<(), Error> {
     let pool = &ctx.data().pool;
     if !validate_token(&token){
-        ctx.reply("That doesn't look like a valid token!").await?;
+        reply_ephemeral(ctx,format!("That doesn't look like a valid token!")).await;
         return Ok(());
     }
 
@@ -75,7 +83,7 @@ pub(crate) async fn get_ckey_by_token(
         response = format!("found user {id}");
     }
 
-    ctx.reply(response).await?;
+    reply_ephemeral(ctx,response).await;
     Ok(())
 }
 
@@ -89,17 +97,17 @@ pub(crate) async fn verify(
     let u = ctx.author();
     let check = get_link_by_discord_id(pool, u.id).await;
     if check.ckey.is_some(){
-        ctx.reply("You already have a linked account! Contact an admin if this is wrong!").await?;
+        reply_ephemeral(ctx,format!("You already have a linked account! Contact an admin if this is wrong!")).await;
         return Ok(());
     }
     if !validate_token(&token){
-        ctx.reply("That doesn't look like a valid token!").await?;
+        reply_ephemeral(ctx,format!("That doesn't look like a valid token!")).await;
         return Ok(());
     }
     let doublecheck = get_link_by_token(pool, token.clone()).await.discord_id;
     if doublecheck.is_some() {
         let id = doublecheck.unwrap();
-        ctx.reply(format!("That token is already linked to {id}! Please request a new one in game!")).await?;
+        reply_ephemeral(ctx, format!("That token is already linked to {id}! Please request a new one in game!")).await;
         return Ok(());
     }
 
