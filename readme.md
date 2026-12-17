@@ -1,7 +1,9 @@
 # Seneschal
+
 A discord bot for byond servers that use the tgstation13 style of verification. Includes commands for finding discord link data by parts, and for performing verification including discord role assignment.
 
 ## Requirements
+
 3 environment variables needed
 
 * DISCORD_TOKEN is the auth token for the bot, from the discord developer portal.
