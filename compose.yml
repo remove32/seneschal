@@ -1,0 +1,8 @@
+services:
+  seneschal:
+    build: .
+    environment:
+      - DATABASE_URL=<sql connection url>
+      - DISCORD_TOKEN=<bot token>
+      - GUILD_ID=<guild id>
+    network_mode: host
