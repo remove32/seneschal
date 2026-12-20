@@ -1,6 +1,6 @@
 {
   "db_name": "MySQL",
-  "query": "SELECT discord_id, ckey, timestamp, one_time_token FROM test.discord_links WHERE discord_id = ? GROUP BY ckey, discord_id, one_time_token ORDER BY timestamp desc LIMIT 1",
+  "query": "SELECT discord_id, ckey, timestamp, one_time_token FROM discord_links WHERE discord_id = ? GROUP BY ckey, discord_id, one_time_token ORDER BY timestamp desc LIMIT 1",
   "describe": {
     "columns": [
       {
@@ -78,5 +78,5 @@
       false
     ]
   },
-  "hash": "4faebfccaaef77dc0ab378c11a32d0d0318216a4fad6bd553f07a12b3e130365"
+  "hash": "de41ee42d9dea45fc1e7e21e6e6a78c0ca25b35fef674ff9e3908ffeb843b5f1"
 }

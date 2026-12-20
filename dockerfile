@@ -1,5 +1,5 @@
 FROM rust:alpine AS builder
-LABEL org.opencontainers.image.source = "https://github.com/remove32/seneschal"
+LABEL org.opencontainers.image.source="https://github.com/remove32/seneschal"
 
 WORKDIR /usr/src/seneschal
 COPY . . 
