@@ -37,28 +37,28 @@ impl DiscordLink{
 
 pub async fn get_link_by_ckey (connection: &Pool<MySql>, ckey: String) -> DiscordLink{
     return sqlx::query_as!(DiscordLink,
-        "SELECT discord_id, ckey, timestamp, one_time_token FROM test.discord_links WHERE ckey = ? GROUP BY ckey, discord_id, one_time_token ORDER BY timestamp desc LIMIT 1", ckey)
+        "SELECT discord_id, ckey, timestamp, one_time_token FROM discord_links WHERE ckey = ? GROUP BY ckey, discord_id, one_time_token ORDER BY timestamp desc LIMIT 1", ckey)
         .fetch_one(connection)
         .await.unwrap_or(  DiscordLink::EMPTY);
 }
 
 pub async fn get_link_by_token (connection: &Pool<MySql>, token: String) -> DiscordLink{
     return sqlx::query_as!(DiscordLink,
-        "SELECT discord_id, ckey, timestamp, one_time_token FROM test.discord_links WHERE one_time_token = ? GROUP BY ckey, discord_id, one_time_token ORDER BY timestamp desc LIMIT 1", token)
+        "SELECT discord_id, ckey, timestamp, one_time_token FROM discord_links WHERE one_time_token = ? GROUP BY ckey, discord_id, one_time_token ORDER BY timestamp desc LIMIT 1", token)
         .fetch_one(connection)
         .await.unwrap_or(  DiscordLink::EMPTY);
 }
 
 pub async fn get_link_by_discord_id (connection: &Pool<MySql>, discord_id: UserId) -> DiscordLink{
     return sqlx::query_as!(DiscordLink,
-        "SELECT discord_id, ckey, timestamp, one_time_token FROM test.discord_links WHERE discord_id = ? GROUP BY ckey, discord_id, one_time_token ORDER BY timestamp desc LIMIT 1", &discord_id.to_string())
+        "SELECT discord_id, ckey, timestamp, one_time_token FROM discord_links WHERE discord_id = ? GROUP BY ckey, discord_id, one_time_token ORDER BY timestamp desc LIMIT 1", &discord_id.to_string())
         .fetch_one(connection)
         .await.unwrap_or(  DiscordLink::EMPTY);
 }
 
 pub async fn update_link_with_discord_id (connection: &Pool<MySql>, discord_id: UserId, token: String) -> bool {
     let x = sqlx::query(
-        "update test.discord_links set discord_id = ? where one_time_token = ?"
+        "update discord_links set discord_id = ? where one_time_token = ?"
     ).bind(&discord_id.to_string()).bind(token).execute(connection).await;   
     if x.unwrap().rows_affected() == 1 {
         return true;

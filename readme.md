@@ -8,7 +8,7 @@ A discord bot for byond servers that use the tgstation13 style of verification. 
 
 * DISCORD_TOKEN is the auth token for the bot, from the discord developer portal.
 
-* DATABASE_URL is the connection url, including username and password. I worked under the assumption that anyone using this would be using a mysql (or mariadb) database since that is what tgstation supports.
+* DATABASE_URL is the connection url, including username and password AND initial database. I worked under the assumption that anyone using this would be using a mysql (or mariadb) database since that is what tgstation supports.
 
 * GUILD_ID is the discord server you intend to use the bot in.
 
