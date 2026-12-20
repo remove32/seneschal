@@ -19,7 +19,7 @@ impl Data {
     }
 }
 
-#[allow(dead_code)] //not actually dead, I just am not constructing it by hand
+#[allow(dead_code)] //not actually dead, struct is used by sqlx 
 pub struct DiscordLink {
     pub discord_id: Option<i64>,
     pub ckey: Option<String>,
@@ -34,7 +34,6 @@ impl DiscordLink{
         one_time_token: None
     };
 }
-
 
 pub async fn get_link_by_ckey (connection: &Pool<MySql>, ckey: String) -> DiscordLink{
     return sqlx::query_as!(DiscordLink,
