@@ -4,12 +4,12 @@ use std::env;
 
 use crate::{commands::*, db::Data};
 use poise::serenity_prelude as serenity;
-use ::serenity::model::id::GuildId;
+use ::serenity::{all::prelude::GatewayIntents, model::id::GuildId};
 
 #[tokio::main]
 async fn main() {
     let token = env::var("DISCORD_TOKEN").expect("missing DISCORD_TOKEN");
-    let intents = serenity::GatewayIntents::non_privileged();
+    let intents = GatewayIntents::non_privileged() | GatewayIntents::MESSAGE_CONTENT;
     let connection_string = env::var("DATABASE_URL").expect("missing DATABASE_URL");
     let guild_id = env::var("GUILD_ID").expect("missing GUILD_ID").parse::<u64>().unwrap();    
     let framework = poise::Framework::builder()
