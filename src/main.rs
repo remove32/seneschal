@@ -1,6 +1,6 @@
 mod commands;
 mod db;
-use std::env;
+use std::{env, sync::Arc};
 
 use crate::{commands::*, db::Data};
 use poise::serenity_prelude as serenity;
@@ -14,6 +14,12 @@ async fn main() {
     let guild_id = env::var("GUILD_ID").expect("missing GUILD_ID").parse::<u64>().unwrap();    
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
+            prefix_options: poise::PrefixFrameworkOptions {
+                prefix: Some("/".into()),
+                edit_tracker: Some(Arc::new(poise::EditTracker::for_timespan(std::time::Duration::from_secs(3600)))),
+                case_insensitive_commands: true,
+                ..Default::default()
+            },
             commands: vec![age(), get_user_by_ckey(), get_ckey_by_username(), get_ckey_by_token(), verify()],
             ..Default::default()
         })
